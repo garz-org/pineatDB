@@ -1,0 +1,60 @@
+CREATE TABLE `personas` (
+  `id` bigint(20) unsigned NOT NULL AUTO_INCREMENT,
+  `user_id` bigint(20) unsigned NOT NULL,
+  `nombre` varchar(255) NOT NULL,
+  `apellido` varchar(255) NOT NULL,
+  `biografia` varchar(255) DEFAULT NULL,
+  `foto` blob DEFAULT NULL,
+  `publico` tinyint(1) NOT NULL,
+  `created_at` timestamp NULL DEFAULT NULL,
+  `updated_at` timestamp NULL DEFAULT NULL,
+  `deleted_at` timestamp NULL DEFAULT NULL,
+  PRIMARY KEY (`id`),
+  KEY `personas_user_id_foreign` (`user_id`),
+  CONSTRAINT `personas_user_id_foreign` FOREIGN KEY (`user_id`) REFERENCES `users` (`id`) ON DELETE CASCADE
+) ENGINE=InnoDB AUTO_INCREMENT=5002 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+CREATE TABLE `publicaciones` (
+  `id` bigint(20) unsigned NOT NULL AUTO_INCREMENT,
+  `persona_id` bigint(20) unsigned NOT NULL,
+  `contenido` text NOT NULL,
+  `url` varchar(255) NOT NULL,
+  `tipo` enum('Review','Receta','Evento') NOT NULL,
+  `created_at` timestamp NULL DEFAULT NULL,
+  `updated_at` timestamp NULL DEFAULT NULL,
+  `deleted_at` timestamp NULL DEFAULT NULL,
+  PRIMARY KEY (`id`),
+  KEY `publicaciones_persona_id_foreign` (`persona_id`),
+  CONSTRAINT `publicaciones_persona_id_foreign` FOREIGN KEY (`persona_id`) REFERENCES `personas` (`id`) ON DELETE CASCADE
+) ENGINE=InnoDB AUTO_INCREMENT=5002 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+CREATE TABLE `interactuan` (
+  `persona_id` bigint(20) unsigned NOT NULL,
+  `publicacion_id` bigint(20) unsigned NOT NULL,
+  `like` tinyint(1) NOT NULL,
+  `created_at` timestamp NULL DEFAULT NULL,
+  `updated_at` timestamp NULL DEFAULT NULL,
+  `deleted_at` timestamp NULL DEFAULT NULL,
+  PRIMARY KEY (`persona_id`,`publicacion_id`),
+  KEY `interactuan_publicacion_id_foreign` (`publicacion_id`),
+  CONSTRAINT `interactuan_persona_id_foreign` FOREIGN KEY (`persona_id`) REFERENCES `personas` (`id`) ON DELETE CASCADE,
+  CONSTRAINT `interactuan_publicacion_id_foreign` FOREIGN KEY (`publicacion_id`) REFERENCES `publicaciones` (`id`) ON DELETE CASCADE
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+CREATE TABLE `comentarios` (
+  `id` bigint(20) unsigned NOT NULL AUTO_INCREMENT,
+  `publicacion_id` bigint(20) unsigned NOT NULL,
+  `persona_id` bigint(20) unsigned NOT NULL,
+  `comentario_id` bigint(20) unsigned DEFAULT NULL,
+  `contenido` text NOT NULL,
+  `created_at` timestamp NULL DEFAULT NULL,
+  `updated_at` timestamp NULL DEFAULT NULL,
+  `deleted_at` timestamp NULL DEFAULT NULL,
+  PRIMARY KEY (`id`),
+  KEY `comentarios_publicacion_id_foreign` (`publicacion_id`),
+  KEY `comentarios_persona_id_foreign` (`persona_id`),
+  KEY `comentarios_comentario_id_foreign` (`comentario_id`),
+  CONSTRAINT `comentarios_comentario_id_foreign` FOREIGN KEY (`comentario_id`) REFERENCES `comentarios` (`id`) ON DELETE SET NULL,
+  CONSTRAINT `comentarios_persona_id_foreign` FOREIGN KEY (`persona_id`) REFERENCES `personas` (`id`) ON DELETE CASCADE,
+  CONSTRAINT `comentarios_publicacion_id_foreign` FOREIGN KEY (`publicacion_id`) REFERENCES `publicaciones` (`id`) ON DELETE CASCADE
+) ENGINE=InnoDB AUTO_INCREMENT=5002 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
