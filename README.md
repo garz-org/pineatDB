@@ -1,8 +1,6 @@
 # bd
 Sentencias de creación de las tablas.
 
-Nota: Existen migraciones implementadas para todas las tablas, no es necesario utilizar las sentencias.
-
 Conexión:
 ```
 DB_CONNECTION=mysql
@@ -18,3 +16,5 @@ En MySQL:
 CREATE DATABASE laravel;
 USE laravel;
 ```
+
+Nota: Existen migraciones implementadas para todas las tablas, no es necesario utilizar las sentencias.
