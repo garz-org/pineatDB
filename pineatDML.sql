@@ -212,7 +212,6 @@ VALUES
 (10, 9, 10, NOW(), NOW(), NULL), -- Comunicación entre Persona 9 y Persona 10
 (11, 4, 1, NOW(), NOW(), NULL); -- Comunicación entre Persona 4 y Persona 1
 
-
 INSERT INTO `mensajes` (`comunicacion_id`, `persona1_id`, `persona2_id`, `estado_id`, `contenido`, `created_at`, `updated_at`, `deleted_at`)
 VALUES
 (1, 1, 2, 1, 'Hola, ¿cómo estás?', NOW(), NOW(), NULL), -- Mensaje visto en la comunicación 1 entre Persona 1 y Persona 2
@@ -221,18 +220,18 @@ VALUES
 (4, 4, 1, 1, '¡Hola de nuevo!', NOW(), NOW(), NULL), -- Mensaje visto en la comunicación 4 entre Persona 4 y Persona 1
 (5, 1, 3, 2, 'Nos vemos mañana.', NOW(), NOW(), NULL); -- Mensaje enviado en la comunicación 5 entre Persona 1 y Persona 3
 
-INSERT INTO `llamadas` (`comunicacion_id`, `persona1_id`, `persona2_id`, `tipo`, `created_at`, `updated_at`, `deleted_at`)
+INSERT INTO `llamadas` (`comunicacion_id`, `persona1_id`, `persona2_id`, `llamada`, `fecha_hora_inicio`, `fecha_hora_fin`, `created_at`, `updated_at`, `deleted_at`)
 VALUES
-(1, 1, 2, 'Videollamada', NOW(), NOW(), NULL), -- Videollamada entre Persona 1 y Persona 2
-(2, 1, 3, 'Llamada', NOW(), NOW(), NULL), -- Llamada entre Persona 1 y Persona 3
-(3, 2, 4, 'Videollamada', NOW(), NOW(), NULL), -- Videollamada entre Persona 2 y Persona 4
-(4, 3, 4, 'Llamada', NOW(), NOW(), NULL), -- Llamada entre Persona 3 y Persona 4
-(5, 4, 5, 'Videollamada', NOW(), NOW(), NULL), -- Videollamada entre Persona 4 y Persona 5
-(6, 5, 6, 'Llamada', NOW(), NOW(), NULL), -- Llamada entre Persona 5 y Persona 6
-(7, 6, 7, 'Videollamada', NOW(), NOW(), NULL), -- Videollamada entre Persona 6 y Persona 7
-(8, 7, 8, 'Llamada', NOW(), NOW(), NULL), -- Llamada entre Persona 7 y Persona 8
-(9, 8, 9, 'Videollamada', NOW(), NOW(), NULL), -- Videollamada entre Persona 8 y Persona 9
-(10, 9, 10, 'Llamada', NOW(), NOW(), NULL); -- Llamada entre Persona 9 y Persona 10
+(1, 1, 2, 'Videollamada', NOW(), DATE_ADD(NOW(), INTERVAL 30 MINUTE), NOW(), NOW(), NULL), -- Videollamada entre Persona 1 y Persona 2
+(2, 1, 3, 'Llamada', NOW(), DATE_ADD(NOW(), INTERVAL 15 MINUTE), NOW(), NOW(), NULL), -- Llamada entre Persona 1 y Persona 3
+(3, 2, 4, 'Videollamada', NOW(), DATE_ADD(NOW(), INTERVAL 45 MINUTE), NOW(), NOW(), NULL), -- Videollamada entre Persona 2 y Persona 4
+(4, 3, 4, 'Llamada', NOW(), DATE_ADD(NOW(), INTERVAL 10 MINUTE), NOW(), NOW(), NULL), -- Llamada entre Persona 3 y Persona 4
+(5, 4, 5, 'Videollamada', NOW(), DATE_ADD(NOW(), INTERVAL 60 MINUTE), NOW(), NOW(), NULL), -- Videollamada entre Persona 4 y Persona 5
+(6, 5, 6, 'Llamada', NOW(), DATE_ADD(NOW(), INTERVAL 20 MINUTE), NOW(), NOW(), NULL), -- Llamada entre Persona 5 y Persona 6
+(7, 6, 7, 'Videollamada', NOW(), DATE_ADD(NOW(), INTERVAL 35 MINUTE), NOW(), NOW(), NULL), -- Videollamada entre Persona 6 y Persona 7
+(8, 7, 8, 'Llamada', NOW(), DATE_ADD(NOW(), INTERVAL 12 MINUTE), NOW(), NOW(), NULL), -- Llamada entre Persona 7 y Persona 8
+(9, 8, 9, 'Videollamada', NOW(), DATE_ADD(NOW(), INTERVAL 50 MINUTE), NOW(), NOW(), NULL), -- Videollamada entre Persona 8 y Persona 9
+(10, 9, 10, 'Llamada', NOW(), DATE_ADD(NOW(), INTERVAL 25 MINUTE), NOW(), NOW(), NULL); -- Llamada entre Persona 9 y Persona 10
 
 INSERT INTO `tipo_de_notificaciones` (`tipo`, `created_at`, `updated_at`, `deleted_at`)
 VALUES
