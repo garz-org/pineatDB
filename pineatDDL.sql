@@ -59,7 +59,7 @@ CREATE TABLE `personas` (
   `id` bigint(20) unsigned NOT NULL AUTO_INCREMENT,
   `user_id` bigint(20) unsigned NOT NULL,
   `nombre` varchar(255) NOT NULL,
-  `apellido` varchar(255) NOT NULL,
+  `apellido` varchar(255),
   `biografia` varchar(255) DEFAULT NULL,
   `foto` blob DEFAULT NULL,
   `publico` tinyint(1) NOT NULL,
@@ -165,8 +165,8 @@ CREATE TABLE `publicacion_Medias` (
 
 CREATE TABLE `eventos` (
   `publicacion_id` bigint(20) unsigned NOT NULL,
-  `fecha_hora_inicio` timestamp NOT NULL DEFAULT CURRENT_TIMESTAMP,
-  `fecha_hora_fin` timestamp NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  `fecha_hora_inicio` datetime NOT NULL,
+  `fecha_hora_fin` datetime NOT NULL,
   `created_at` timestamp NULL DEFAULT NULL,
   `updated_at` timestamp NULL DEFAULT NULL,
   `deleted_at` timestamp NULL DEFAULT NULL,
@@ -247,8 +247,8 @@ CREATE TABLE `llamadas` (
   `persona1_id` bigint(20) unsigned NOT NULL,
   `persona2_id` bigint(20) unsigned NOT NULL,
   `llamada` enum('Videollamada', 'Llamada') NOT NULL,
-  `fecha_hora_inicio` timestamp NOT NULL DEFAULT CURRENT_TIMESTAMP,
-  `fecha_hora_fin` timestamp NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  `fecha_hora_inicio`  datetime NOT NULL,
+  `fecha_hora_fin`  datetime NOT NULL,
   `created_at` timestamp NULL DEFAULT NULL,
   `updated_at` timestamp NULL DEFAULT NULL,
   `deleted_at` timestamp NULL DEFAULT NULL,
@@ -284,4 +284,15 @@ CREATE TABLE `notificaciones` (
   CONSTRAINT `notificaciones_tipo_id_foreign` FOREIGN KEY (`tipo_id`) REFERENCES `tipo_de_notificaciones` (`id`) ON DELETE CASCADE
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
-
+CREATE TABLE `admin_users` (
+  `id` bigint(20) unsigned NOT NULL AUTO_INCREMENT,
+  `name` varchar(255) NOT NULL,
+  `email` varchar(255) NOT NULL,
+  `email_verified_at` timestamp NULL DEFAULT NULL,
+  `password` varchar(255) NOT NULL,
+  `remember_token` varchar(100) DEFAULT NULL,
+  `created_at` timestamp NULL DEFAULT NULL,
+  `updated_at` timestamp NULL DEFAULT NULL,
+  PRIMARY KEY (`id`),
+  UNIQUE KEY `users_email_unique` (`email`)
+);
