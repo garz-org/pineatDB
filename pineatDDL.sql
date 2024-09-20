@@ -104,13 +104,15 @@ CREATE TABLE `comentarios` (
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 CREATE TABLE `interactuan` (
+  `id` bigint(20) unsigned NOT NULL AUTO_INCREMENT,
   `persona_id` bigint(20) unsigned NOT NULL,
   `publicacion_id` bigint(20) unsigned NOT NULL,
   `like` tinyint(1) NOT NULL,
   `created_at` timestamp NULL DEFAULT NULL,
   `updated_at` timestamp NULL DEFAULT NULL,
   `deleted_at` timestamp NULL DEFAULT NULL,
-  PRIMARY KEY (`persona_id`,`publicacion_id`),
+  PRIMARY KEY (`id`),
+  UNIQUE KEY (`persona_id`,`publicacion_id`),
   KEY `interactuan_publicacion_id_foreign` (`publicacion_id`),
   CONSTRAINT `interactuan_persona_id_foreign` FOREIGN KEY (`persona_id`) REFERENCES `personas` (`id`) ON DELETE CASCADE,
   CONSTRAINT `interactuan_publicacion_id_foreign` FOREIGN KEY (`publicacion_id`) REFERENCES `publicaciones` (`id`) ON DELETE CASCADE
@@ -137,13 +139,15 @@ CREATE TABLE `roles` (
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 CREATE TABLE `persona_grupos` (
+  `id` bigint(20) unsigned NOT NULL AUTO_INCREMENT,
   `persona_id` bigint(20) unsigned NOT NULL,
   `grupo_id` bigint(20) unsigned NOT NULL,
   `rol_id` bigint(20) unsigned NOT NULL,
   `created_at` timestamp NULL DEFAULT NULL,
   `updated_at` timestamp NULL DEFAULT NULL,
   `deleted_at` timestamp NULL DEFAULT NULL,
-  PRIMARY KEY (`persona_id`,`grupo_id`),
+  PRIMARY KEY (`id`),
+  UNIQUE KEY `persona_grupo_unique` (`persona_id`, `grupo_id`),
   KEY `persona_grupos_grupo_id_foreign` (`grupo_id`),
   KEY `persona_grupos_persona_id_foreign` (`persona_id`),
   KEY `persona_grupos_rol_id_foreign` (`rol_id`),
@@ -164,25 +168,29 @@ CREATE TABLE `publicacion_Medias` (
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 CREATE TABLE `eventos` (
+  `id` bigint(20) unsigned NOT NULL AUTO_INCREMENT,
   `publicacion_id` bigint(20) unsigned NOT NULL,
   `fecha_hora_inicio` datetime NOT NULL,
   `fecha_hora_fin` datetime NOT NULL,
   `created_at` timestamp NULL DEFAULT NULL,
   `updated_at` timestamp NULL DEFAULT NULL,
   `deleted_at` timestamp NULL DEFAULT NULL,
-  PRIMARY KEY (`publicacion_id`),
+  PRIMARY KEY (`id`),
+  UNIQUE KEY (`publicacion_id`),
   KEY `eventos_publicacion_id_foreign` (`publicacion_id`),
   CONSTRAINT `eventos_publicacion_id_foreign` FOREIGN KEY (`publicacion_id`) REFERENCES `publicaciones` (`id`) ON DELETE CASCADE
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 CREATE TABLE `reviews` (
+  `id` bigint(20) unsigned NOT NULL AUTO_INCREMENT,
   `publicacion_id` bigint(20) unsigned NOT NULL,
   `estrellas` tinyint(1) NOT NULL CHECK(estrellas BETWEEN 1 AND 5),
   `ubicacion` varchar(255) NOT NULL,
   `created_at` timestamp NULL DEFAULT NULL,
   `updated_at` timestamp NULL DEFAULT NULL,
   `deleted_at` timestamp NULL DEFAULT NULL,
-  PRIMARY KEY (`publicacion_id`),
+  PRIMARY KEY (`id`),
+  UNIQUE KEY (`publicacion_id`),
   KEY `reviews_publicacion_id_foreign` (`publicacion_id`),
   CONSTRAINT `reviews_publicacion_id_foreign` FOREIGN KEY (`publicacion_id`) REFERENCES `publicaciones` (`id`) ON DELETE CASCADE
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
