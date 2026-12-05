@@ -1,2 +1,52 @@
-# pineatDB
-DDL y DML con datos de prueba, permisos y consultas varias
+# PinEat · Base de datos
+
+Scripts SQL de la base de datos **`pineatDB`** de **PinEat**, una red social gastronómica. Todos los servicios del sistema comparten esta base.
+
+Motor: **MySQL / MariaDB** (InnoDB, utf8mb4).
+
+## Archivos
+
+| Archivo | Contenido |
+|---|---|
+| `pineatDDL.sql` | Creación de tablas, claves primarias y foráneas |
+| `pineatDML.sql` | Datos de prueba |
+| `pineatConsultas.sql` | Consultas de ejemplo |
+| `pineatPermisos.sql` | Usuarios de la base y sus permisos |
+| `pineatdb.sql` | Dump completo de la base |
+
+## Modelo de datos
+
+- **Usuarios y perfiles:** `users`, `personas`, `admin_users`
+- **Contenido:** `publicaciones` (tipo Receta, Review o Evento), `publicacion_Medias` (imágenes y videos), `eventos` (fecha de inicio y fin), `reviews` (de 1 a 5 estrellas y ubicación)
+- **Interacción:** `comentarios` (admite respuestas a otros comentarios), `interactuan` (likes, uno por persona y publicación)
+- **Grupos:** `grupos`, `roles`, `persona_grupos`
+- **Social:** `es_amigo_de`, `comunicaciones`, `mensajes`, `llamadas` (llamada o videollamada), `estados`
+- **Notificaciones:** `notificaciones`, `tipo_de_notificaciones`
+- Borrado lógico (`deleted_at`) en las tablas principales
+
+## Roles de acceso
+
+| Usuario | Permisos |
+|---|---|
+| `pineat` | Todos los permisos sobre `pineatDB` (lo usan las aplicaciones) |
+| `moderador` | Gestiona publicaciones y comentarios; puede leer personas |
+| `miembro` | Lee publicaciones y personas; crea y edita publicaciones y comentarios |
+| `visitante` | Solo puede leer publicaciones |
+
+## Uso
+
+```bash
+mysql -u root -p < pineatdb.sql
+```
+
+O, por partes:
+
+```bash
+mysql -u root -p < pineatDDL.sql
+mysql -u root -p pineatDB < pineatDML.sql
+mysql -u root -p < pineatPermisos.sql
+```
+
+## Proyecto PinEat
+
+[frontend](https://github.com/garz-org/diseno-web) · [api-usuarios](https://github.com/garz-org/api-usuarios) · [api-posts](https://github.com/garz-org/api-posts) · [api-grupos](https://github.com/garz-org/api-grupos) · [backoffice](https://github.com/garz-org/backoffice) · [docker](https://github.com/garz-org/docker) · [ansible](https://github.com/garz-org/ansible)
